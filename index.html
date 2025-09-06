@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khaled Zain: SEO Automation Mastery | Free Webinar</title>
+    <meta name="description" content="Master SEO automation with 7 years of pre-GPT experience. Learn Vibe Coding methodology for building intelligent workflows that scale.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+        
+        :root {
+            --primary: #8b5cf6;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --python: #3776ab;
+            --n8n: #ea4b71;
+            --bg-dark: #0a0a0f;
+            --bg-card: #1a1a2e;
+            --bg-card-hover: #232347;
+            --text-primary: #f8fafc;
+            --text-secondary: #a1a1aa;
+            --border: #27272a;
+            --glow-purple: 0 0 30px rgba(139, 92, 246, 0.3);
+            --gradient-main: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+            --gradient-python: linear-gradient(135deg, #3776ab 0%, #ffd43b 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 15, 0.9);
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-main);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+        }
+        
+        .badge {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: var(--success);
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 32px;
+        }
+        
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 48px;
+            line-height: 1.5;
+        }
+        
+        .tech-showcase {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .tech-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-5px);
+            background: var(--bg-card-hover);
+            box-shadow: var(--glow-purple);
+        }
+        
+        .tech-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        .tech-icon.python {
+            background: var(--gradient-python);
+            color: white;
+        }
+        
+        .tech-icon.n8n {
+            background: var(--n8n);
+            color: white;
+        }
+        
+        .tech-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        /* Main Content Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 60px;
+            align-items: start;
+            margin: 60px 0;
+        }
+        
+        /* Content Sections */
+        .content-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .content-section:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+        
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-main);
+        }
+        
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-main);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+        
+        .section-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-size: 15px;
+        }
+        
+        .feature-list {
+            display: grid;
+            gap: 16px;
+        }
+        
+        .feature-item {
+            background: rgba(139, 92, 246, 0.05);
+            border: 1px solid rgba(139, 92, 246, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-item:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: rgba(139, 92, 246, 0.2);
+            transform: translateX(8px);
+        }
+        
+        .feature-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        
+        .feature-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .feature-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+        
+        .feature-description {
+            color: var(--text-secondary);
+            line-height: 1.5;
+            font-size: 14px;
+        }
+        
+        /* Registration Card */
+        .registration-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 30px;
+            position: sticky;
+            top: 100px;
+            box-shadow: var(--glow-purple);
+            height: fit-content;
+        }
+        
+        .card-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        
+        .card-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .webinar-info {
+            background: rgba(139, 92, 246, 0.05);
+            border: 1px solid rgba(139, 92, 246, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .info-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .info-value {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 13px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(10, 10, 15, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+            background: rgba(10, 10, 15, 0.8);
+        }
+        
+        .cta-button {
+            width: 100%;
+            background: var(--gradient-main);
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+        
+        .guarantee {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+        
+        .social-proof {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .attendee-count {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+        
+        .avatars {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+        
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--bg-card);
+            margin-left: -6px;
+            background: var(--gradient-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        
+        /* Bonus Section */
+        .bonus-section {
+            margin: 60px 0;
+        }
+        
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--bg-card) 0%, rgba(26, 26, 46, 0.8) 100%);
+            border-top: 1px solid var(--border);
+            margin-top: 60px;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .footer-header {
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-main);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            box-shadow: var(--glow-purple);
+        }
+        
+        .footer-name {
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .footer-tagline {
+            margin: 4px 0 0;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .journey-section {
+            background: rgba(139, 92, 246, 0.03);
+            border: 1px solid rgba(139, 92, 246, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .journey-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .journey-items {
+            display: grid;
+            gap: 20px;
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .journey-item {
+            background: rgba(10, 10, 15, 0.3);
+            border: 1px solid rgba(139, 92, 246, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .journey-item:hover {
+            background: rgba(139, 92, 246, 0.05);
+            border-color: rgba(139, 92, 246, 0.2);
+        }
+        
+        .journey-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .journey-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        
+        .journey-content h5 {
+            margin: 0 0 6px;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .journey-content p {
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin: 0;
+            font-size: 13px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.2);
+        }
+        
+        .stat-number {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .mission-card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 30px;
+        }
+        
+        .mission-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+        
+        .mission-text {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 0;
+            font-size: 14px;
+            font-style: italic;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+        
+        .footer-bottom p {
+            color: var(--text-secondary);
+            font-size: 12px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        
+        .dot {
+            width: 3px;
+            height: 3px;
+            background: var(--text-secondary);
+            border-radius: 50%;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .registration-card {
+                position: static;
+                order: -1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .tech-showcase {
+                gap: 12px;
+            }
+            
+            .tech-card {
+                padding: 16px 20px;
+            }
+            
+            .container {
+                padding: 0 16px;
+            }
+            
+            .content-section {
+                padding: 30px 20px;
+            }
+            
+            .registration-card {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <div class="logo-icon">KZ</div>
+                    <span>Khaled Zain</span>
+                </div>
+                <div class="badge">SEO Automation Masterclass</div>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                <span class="live-dot"></span>
+                7 Years of SEO Automation Secrets - One Masterclass
+            </div>
+            
+            <h1 class="hero-title">Master Vibe Coding for SEO Automation with Khaled Zain</h1>
+            <p class="hero-subtitle">
+                7 years of SEO automation experience, coding before GPT existed. Learn my proven methodology 
+                for building intelligent workflows that think, adapt, and deliver results at scale.
+            </p>
+            
+            <div class="tech-showcase">
+                <div class="tech-card">
+                    <div class="tech-icon python">🐍</div>
+                    <div class="tech-text">Python Scripting</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon n8n">🔗</div>
+                    <div class="tech-text">n8n Workflows</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon" style="background: var(--gradient-main); color: white;">🤖</div>
+                    <div class="tech-text">AI Integration</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="container">
+        <div class="main-content">
+            <div class="left-content">
+                <div class="content-section">
+                    <div class="section-icon">🧠</div>
+                    <h2 class="section-title">The SEO Automation Mindset</h2>
+                    <p class="section-subtitle">7 years of lessons learned - from pre-GPT era to AI-powered workflows</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--gradient-python); color: white;">🎯</div>
+                                <div class="feature-title">Think Like Your Data</div>
+                            </div>
+                            <div class="feature-description">
+                                Before building any automation, understand how search engines think. I'll show you the mental models that made me successful before AI existed.
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--n8n); color: white;">⚡</div>
+                                <div class="feature-title">Scale Through Simplicity</div>
+                            </div>
+                            <div class="feature-description">
+                                The best automation isn't complex - it's elegant. Learn my framework for building workflows that your future self will thank you for.
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--gradient-main); color: white;">🔍</div>
+                                <div class="feature-title">Question Everything, Automate Intentionally</div>
+                            </div>
+                            <div class="feature-description">
+                                Not everything should be automated. I'll teach you the decision framework I use to determine what deserves automation and what doesn't.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <div class="section-icon">🏗️</div>
+                    <h2 class="section-title">Workflow Design Mastery</h2>
+                    <p class="section-subtitle">From messy scripts to production-ready automation pipelines</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--python); color: white;">📐</div>
+                                <div class="feature-title">The 3-Layer Architecture</div>
+                            </div>
+                            <div class="feature-description">
+                                Data Collection → Processing → Action. Learn my proven structure that scales from simple keyword research to enterprise SEO monitoring.
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--accent); color: white;">🔄</div>
+                                <div class="feature-title">Error-Resilient Design</div>
+                            </div>
+                            <div class="feature-description">
+                                APIs fail, data changes, servers crash. I'll show you how to build workflows that gracefully handle the chaos of real-world SEO.
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--success); color: white;">📊</div>
+                                <div class="feature-title">Performance-First Thinking</div>
+                            </div>
+                            <div class="feature-description">
+                                Speed matters in SEO. Learn optimization techniques that make your workflows 10x faster while using fewer resources.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <div class="section-icon">🎼</div>
+                    <h2 class="section-title">Introduction to Vibe Coding for SEO</h2>
+                    <p class="section-subtitle">The methodology that transformed my automation game</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--gradient-main); color: white;">🌊</div>
+                                <div class="feature-title">Flow State Programming</div>
+                            </div>
+                            <div class="feature-description">
+                                Code that reads like your thoughts. When automation flows naturally from problem to solution, maintenance becomes effortless.
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--python); color: white;">🧬</div>
+                                <div class="feature-title">SEO-Native Patterns</div>
+                            </div>
+                            <div class="feature-description">
+                                Stop forcing generic automation into SEO. Learn patterns designed specifically for search data, ranking algorithms, and content optimization.
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--n8n); color: white;">🎯</div>
+                                <div class="feature-title">Intent-Driven Automation</div>
+                            </div>
+                            <div class="feature-description">
+                                Your code should understand SEO intent. Build workflows that adapt their behavior based on search trends, seasonality, and algorithm updates.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <div class="section-icon">🤖</div>
+                    <h2 class="section-title">Mastering Agentic Control</h2>
+                    <p class="section-subtitle">Keep your AI agents focused, efficient, and aligned with SEO goals</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--gradient-main); color: white;">🎮</div>
+                                <div class="feature-title">Agent Behavior Patterns</div>
+                            </div>
+                            <div class="feature-description">
+                                Design prompts and workflows that keep AI agents on task. Learn my framework for preventing hallucination and ensuring consistent outputs.
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--python); color: white;">🔒</div>
+                                <div class="feature-title">Safety Guards & Validation</div>
+                            </div>
+                            <div class="feature-description">
+                                Never trust AI output blindly. Build validation layers that catch errors before they impact your SEO campaigns.
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--accent); color: white;">📈</div>
+                                <div class="feature-title">Performance Monitoring</div>
+                            </div>
+                            <div class="feature-description">
+                                Track agent performance over time. Know when your AI is drifting and how to course-correct before problems escalate.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <div class="section-icon">🔧</div>
+                    <h2 class="section-title">Debugging Like a Pro</h2>
+                    <p class="section-subtitle">7 years of troubleshooting automation failures - learn from my mistakes</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--n8n); color: white;">🔍</div>
+                                <div class="feature-title">The Debugging Mindset</div>
+                            </div>
+                            <div class="feature-description">
+                                Stop guessing, start investigating. My systematic approach to isolating issues in complex SEO automation workflows.
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--success); color: white;">📝</div>
+                                <div class="feature-title">Logging That Actually Helps</div>
+                            </div>
+                            <div class="feature-description">
+                                Most logs are noise. Learn how to implement strategic logging that tells you exactly what went wrong and when.
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--python); color: white;">⚡</div>
+                                <div class="feature-title">Common SEO Automation Pitfalls</div>
+                            </div>
+                            <div class="feature-description">
+                                Rate limits, API changes, data format shifts. I'll show you the top 10 issues I see repeatedly and how to prevent them.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <div class="section-icon">⚔️</div>
+                    <h2 class="section-title">n8n vs Vibe Coding for SEO</h2>
+                    <p class="section-subtitle">When to use what - a practical comparison from the trenches</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--n8n); color: white;">🔗</div>
+                                <div class="feature-title">n8n's Sweet Spot</div>
+                            </div>
+                            <div class="feature-description">
+                                Perfect for data integration, webhooks, and visual workflow management. Learn where n8n excels and where it falls short for SEO tasks.
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--gradient-main); color: white;">🎼</div>
+                                <div class="feature-title">Vibe Coding Advantages</div>
+                            </div>
+                            <div class="feature-description">
+                                When you need complex logic, custom algorithms, or advanced data processing. Why code beats visual builders for serious SEO automation.
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--accent); color: white;">🤝</div>
+                                <div class="feature-title">The Hybrid Approach</div>
+                            </div>
+                            <div class="feature-description">
+                                Best of both worlds. Use n8n for orchestration and vibe coding for the heavy lifting. My proven architecture for maximum efficiency.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <div class="section-icon">🗺️</div>
+                    <h2 class="section-title">Your SEO Automation Roadmap</h2>
+                    <p class="section-subtitle">From beginner to expert - the path I wish I had 7 years ago</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--success); color: white;">1</div>
+                                <div class="feature-title">Foundations (Weeks 1-2)</div>
+                            </div>
+                            <div class="feature-description">
+                                Master the basics: Python fundamentals, API integration, data handling. Build your first keyword research automation.
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--python); color: white;">2</div>
+                                <div class="feature-title">Intermediate Workflows (Weeks 3-6)</div>
+                            </div>
+                            <div class="feature-description">
+                                Content optimization, rank tracking, competitor analysis. Learn to chain multiple processes into powerful pipelines.
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--n8n); color: white;">3</div>
+                                <div class="feature-title">Advanced Integration (Weeks 7-10)</div>
+                            </div>
+                            <div class="feature-description">
+                                n8n orchestration, AI agent control, advanced debugging. Build enterprise-grade automation that scales.
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-header">
+                                <div class="feature-icon" style="background: var(--gradient-main); color: white;">4</div>
+                                <div class="feature-title">Mastery & Innovation (Weeks 11+)</div>
+                            </div>
+                            <div class="feature-description">
+                                Create your own vibe coding patterns, contribute to the community, build automation products that others want to use.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="registration-card">
+                <div class="card-header">
+                    <h2 class="card-title">Join the Session</h2>
+                    <div class="live-indicator">
+                        <div class="live-dot"></div>
+                        Live Masterclass
+                    </div>
+                </div>
+                
+                <div class="webinar-info">
+                    <div class="info-item">
+                        <span class="info-label">📅 Date</span>
+                        <span class="info-value">Sep 14, 2025</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">⏰ Time</span>
+                        <span class="info-value">4:00 PM EST</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">⏱️ Duration</span>
+                        <span class="info-value">2.5 hours</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">💰 Value</span>
+                        <span class="info-value">FREE (Worth $497)</span>
+                    </div>
+                </div>
+                
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label class="form-label" for="fullName">Full Name *</label>
+                        <input class="form-input" type="text" id="fullName" name="fullName" required placeholder="Your name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address *</label>
+                        <input class="form-input" type="email" id="email" name="email" required placeholder="your@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="experience">Experience Level</label>
+                        <select class="form-input" id="experience" name="experience">
+                            <option value="">Select your level</option>
+                            <option value="beginner">Beginner 🌱</option>
+                            <option value="intermediate">Intermediate 🔧</option>
+                            <option value="advanced">Advanced ⚡</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="goal">Main SEO Goal</label>
+                        <select class="form-input" id="goal" name="goal">
+                            <option value="">Choose your goal</option>
+                            <option value="keyword-research">Keyword Research</option>
+                            <option value="content-optimization">Content Optimization</option>
+                            <option value="competitor-analysis">Competitor Analysis</option>
+                            <option value="full-automation">Complete Automation</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="cta-button">
+                        🚀 Reserve My Spot (FREE)
+                    </button>
+                    
+                    <div class="guarantee">
+                        🔒 Secure registration. Unsubscribe anytime.
+                    </div>
+                </form>
+                
+                <div class="social-proof">
+                    <div class="attendee-count">Join 847 developers registered</div>
+                    <div class="avatars">
+                        <div class="avatar">KH</div>
+                        <div class="avatar">AI</div>
+                        <div class="avatar">PY</div>
+                        <div class="avatar">SE</div>
+                        <div class="avatar">ML</div>
+                        <div class="avatar">+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="bonus-section">
+            <div class="content-section">
+                <div class="section-icon">🎁</div>
+                <h2 class="section-title">Exclusive Bonuses</h2>
+                <p class="section-subtitle">Premium resources for live attendees only</p>
+                
+                <div class="bonus-grid">
+                    <div class="feature-item">
+                        <div class="feature-header">
+                            <div class="feature-icon" style="background: var(--gradient-python); color: white;">📚</div>
+                            <div class="feature-title">Python SEO Toolkit</div>
+                        </div>
+                        <div class="feature-description">
+                            50+ ready-to-use scripts for keyword research, SERP analysis, and rank tracking.
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-header">
+                            <div class="feature-icon" style="background: var(--n8n); color: white;">🔗</div>
+                            <div class="feature-title">n8n Workflow Library</div>
+                        </div>
+                        <div class="feature-description">
+                            10 production-ready workflows for SEO reporting and competitor monitoring.
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-header">
+                            <div class="feature-icon" style="background: var(--gradient-main); color: white;">🎯</div>
+                            <div class="feature-title">AI Prompt Collection</div>
+                        </div>
+                        <div class="feature-description">
+                            200+ tested prompts for GPT-4, Claude, and other AI models for SEO tasks.
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-header">
+                            <div class="feature-icon" style="background: var(--success); color: white;">💬</div>
+                            <div class="feature-title">Private Community</div>
+                        </div>
+                        <div class="feature-description">
+                            Join 500+ automation experts sharing scripts and solving problems together.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-header">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">KZ</div>
+                        <div>
+                            <h3 class="footer-name">Khaled Zain</h3>
+                            <p class="footer-tagline">SEO Automation Pioneer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="journey-section">
+                    <h4 class="journey-title">
+                        <span>👨‍💻</span>
+                        My Journey
+                    </h4>
+                    
+                    <div class="journey-items">
+                        <div class="journey-item">
+                            <div class="journey-header">
+                                <div class="journey-icon" style="background: var(--gradient-python); color: white;">🐍</div>
+                                <div class="journey-content">
+                                    <h5>The Pre-GPT Era (2018-2022)</h5>
+                                    <p>Built everything from scratch using BeautifulSoup, regex, and custom APIs. Every automation was hard-won.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="journey-item">
+                            <div class="journey-header">
+                                <div class="journey-icon" style="background: var(--gradient-main); color: white;">🤖</div>
+                                <div class="journey-content">
+                                    <h5>The AI Revolution (2023-Present)</h5>
+                                    <p>Combined solid fundamentals with AI power. Created "Vibe Coding" methodology for intelligent automation.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="journey-item">
+                            <div class="journey-header">
+                                <div class="journey-icon" style="background: var(--success); color: white;">🎯</div>
+                                <div class="journey-content">
+                                    <h5>Teaching & Sharing (Now)</h5>
+                                    <p>After 1000+ debugging hours and 50+ projects, sharing everything to help you skip the pain.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">2018</div>
+                        <div class="stat-label">Started Journey</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Projects Built</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">7</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-label">Debugging Hours</div>
+                    </div>
+                </div>
+                
+                <div class="mission-card">
+                    <h4 class="mission-title">🚀 My Mission</h4>
+                    <p class="mission-text">
+                        "Every hour you spend debugging is an hour stolen from innovation. My goal is to give you 
+                        the shortcuts, patterns, and mindset that took me years to develop."
+                    </p>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>
+                        <span>© 2025 Khaled Zain</span>
+                        <span class="dot"></span>
+                        <span>Built with Vibe Coding</span>
+                        <span class="dot"></span>
+                        <span style="color: var(--primary); font-weight: 600;">Ready to automate? 🎯</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            const button = this.querySelector('.cta-button');
+            button.style.background = 'var(--success)';
+            button.textContent = '✅ Registration Successful!';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                alert(`Thanks ${data.fullName}! 🚀\n\nCheck your email for:\n• Calendar invite with Zoom link\n• Pre-session guide\n• Bonus resources access\n\nSee you at the masterclass!`);
+            }, 1000);
+        });
+        
+        // Dynamic counter
+        let count = 847;
+        setInterval(() => {
+            if (Math.random() < 0.3) {
+                count += Math.floor(Math.random() * 2) + 1;
+                document.querySelector('.attendee-count').textContent = `Join ${count} developers registered`;
+            }
+        }, 15000);
+    </script>
+</body>
+</html>
